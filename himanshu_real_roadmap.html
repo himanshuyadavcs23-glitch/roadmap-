@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Himanshu — Real Roadmap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0d0d0d;
+    --card: #161616;
+    --border: #262626;
+    --accent: #ff6b35;
+    --green: #4ade80;
+    --blue: #60a5fa;
+    --yellow: #fbbf24;
+    --red: #f87171;
+    --purple: #a78bfa;
+    --text: #e5e5e5;
+    --muted: #737373;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    padding-bottom: 80px;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 36px 18px 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 18px;
+    line-height: 1.6;
+  }
+  .hero-truth {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 99;
+    padding: 0 4px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    padding: 12px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab.active { color: var(--white); border-bottom-color: var(--accent); }
+
+  /* PAGES */
+  .page { display: none; padding: 18px; }
+  .page.active { display: block; }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    margin-top: 24px;
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  /* WEEK CARDS — the main timeline unit */
+  .week-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 14px;
+    cursor: pointer;
+  }
+  .week-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--bg);
+    padding: 3px 7px;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+  .week-title { font-size: 13px; font-weight: 600; color: var(--white); flex: 1; }
+  .week-dates { font-size: 10px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+  .week-arrow { font-size: 10px; color: var(--muted); transition: transform 0.2s; }
+  .week-card.open .week-arrow { transform: rotate(180deg); }
+  .week-body { display: none; padding: 0 14px 14px; border-top: 1px solid var(--border); }
+  .week-card.open .week-body { display: block; }
+
+  /* TASK ROWS */
+  .task { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid #1e1e1e; align-items: flex-start; }
+  .task:last-child { border-bottom: none; }
+  .task-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .task-content { flex: 1; }
+  .task-title { font-size: 13px; color: var(--white); font-weight: 500; }
+  .task-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .tag-now { background: rgba(255,107,53,0.2); color: var(--accent); }
+  .tag-study { background: rgba(96,165,250,0.2); color: var(--blue); }
+  .tag-money { background: rgba(74,222,128,0.2); color: var(--green); }
+  .tag-gym { background: rgba(251,191,36,0.2); color: var(--yellow); }
+  .tag-notice { background: rgba(167,139,250,0.2); color: var(--purple); }
+
+  /* WIN BOX */
+  .win-box {
+    background: rgba(74,222,128,0.07);
+    border: 1px solid rgba(74,222,128,0.2);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .win-icon { font-size: 18px; flex-shrink: 0; }
+  .win-text { font-size: 12px; color: var(--green); }
+  .win-text strong { font-weight: 700; display: block; margin-bottom: 2px; font-size: 13px; }
+
+  /* TODAY CHECKLIST */
+  .today-section { margin-bottom: 20px; }
+  .today-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    user-select: none;
+  }
+  .check-row.done { opacity: 0.45; }
+  .check-box {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    transition: all 0.15s;
+    color: transparent;
+  }
+  .check-row.done .check-box { background: var(--green); border-color: var(--green); color: #000; }
+  .check-row.done .check-text { text-decoration: line-through; color: var(--muted); }
+  .check-text { font-size: 13px; flex: 1; }
+  .check-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* DAY TIMER */
+  .time-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #1e1e1e;
+  }
+  .time-block:last-child { border-bottom: none; }
+  .time-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 80px;
+    flex-shrink: 0;
+  }
+  .time-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .time-activity { font-size: 13px; font-weight: 500; flex: 1; }
+  .time-note { font-size: 11px; color: var(--muted); }
+
+  /* INCOME TRACKER */
+  .income-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .income-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .income-name { font-size: 14px; font-weight: 700; color: var(--white); }
+  .income-amount { font-size: 18px; font-weight: 800; color: var(--green); font-family: 'JetBrains Mono', monospace; }
+  .income-steps { font-size: 12px; color: var(--muted); line-height: 1.8; }
+  .income-step { display: flex; gap: 8px; margin-bottom: 4px; }
+  .step-num { color: var(--accent); font-weight: 700; flex-shrink: 0; }
+
+  /* PROGRESS */
+  .prog-item { margin-bottom: 16px; }
+  .prog-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+  .prog-name { font-weight: 600; color: var(--white); }
+  .prog-val { font-family: 'JetBrains Mono', monospace; color: var(--muted); }
+  .prog-bar { height: 6px; background: #262626; border-radius: 100px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 100px; }
+
+  /* LAPTOP TRACKER */
+  .laptop-card {
+    background: var(--card);
+    border: 1px solid rgba(251,191,36,0.3);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .laptop-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .laptop-title { font-size: 15px; font-weight: 800; color: var(--white); }
+  .laptop-pct { font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--yellow); }
+  .laptop-sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .laptop-bar { height: 8px; background: #262626; border-radius: 100px; overflow: hidden; margin-bottom: 14px; }
+  .laptop-fill { height: 100%; background: linear-gradient(90deg, var(--yellow), var(--accent)); border-radius: 100px; transition: width 0.8s ease; }
+  .laptop-milestones { display: flex; justify-content: space-between; font-size: 10px; font-family: 'JetBrains Mono', monospace; color: var(--muted); margin-bottom: 14px; }
+  .laptop-input-row { display: flex; gap: 8px; }
+  .l-input {
+    flex: 1;
+    background: #1e1e1e;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    color: var(--white);
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+  }
+  .l-input:focus { border-color: var(--yellow); }
+  .l-btn {
+    background: var(--yellow);
+    color: #000;
+    font-weight: 800;
+    font-size: 12px;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+  }
+  .laptop-msg { font-size: 12px; text-align: center; margin-top: 10px; color: var(--muted); }
+
+  /* TRUTH CARDS */
+  .truth-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+  }
+  .truth-q { font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+  .truth-a { font-size: 13px; color: var(--text); line-height: 1.6; }
+  .truth-a strong { color: var(--accent); }
+
+  /* BOTTOM NAV hint */
+  .streak-banner {
+    background: linear-gradient(135deg, rgba(255,107,53,0.12), rgba(167,139,250,0.12));
+    border: 1px solid rgba(255,107,53,0.25);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .streak-num { font-size: 28px; font-weight: 800; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+  .streak-label { font-size: 13px; color: var(--text); }
+  .streak-label span { font-size: 11px; color: var(--muted); display: block; }
+
+  .alert {
+    background: rgba(248,113,113,0.08);
+    border: 1px solid rgba(248,113,113,0.2);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--red);
+    margin-bottom: 10px;
+  }
+  .alert strong { display: block; margin-bottom: 3px; }
+
+  /* Gym grid */
+  .gym-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .gym-day { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px; text-align: center; }
+  .gym-day-name { font-size: 10px; font-family: 'JetBrains Mono', monospace; color: var(--muted); margin-bottom: 4px; }
+  .gym-focus { font-size: 12px; font-weight: 600; }
+  .gym-day.rest { opacity: 0.35; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Himanshu Yadav • Ground Truth Roadmap</div>
+  <h1>Zero to<br><span>₹25K/month</span><br>in 6 months.</h1>
+  <div class="hero-desc">GLA Hostel → Laptop → Income → Backlogs clear → 62kg body.<br>Teri actual situation ke hisaab se — koi shortcuts nahi, koi jhooth nahi.</div>
+  <div class="hero-truth">"Poora din waste ho raha hai" — yeh honesty hi teri sabse badi strength hai. Jo sach jaanta hai woh badal sakta hai."</div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('today')">⚡ Aaj</div>
+  <div class="tab" onclick="switchTab('weeks')">📅 Weeks</div>
+  <div class="tab" onclick="switchTab('income')">💰 Income</div>
+  <div class="tab" onclick="switchTab('laptop')">💻 Laptop</div>
+  <div class="tab" onclick="switchTab('gym')">💪 Gym</div>
+  <div class="tab" onclick="switchTab('truth')">🧠 Mindset</div>
+</div>
+
+<!-- TODAY PAGE -->
+<div class="page active" id="page-today">
+
+  <div class="streak-banner">
+    <div class="streak-num" id="streak-count">0</div>
+    <div class="streak-label">Day Streak 🔥<span>Kal se nahi — aaj se.</span></div>
+  </div>
+
+  <div class="today-section">
+    <div class="today-label" style="color:var(--accent)">🚨 Aaj ke 3 most important kaam</div>
+    <div class="check-row" onclick="toggleCheck(this)" id="task1">
+      <div class="check-box">✓</div>
+      <div>
+        <div class="check-text">💰 Fiverr account bana — aaj abhi</div>
+        <div class="check-sub">fiverr.com → sign up → "AI Prompt Writing" gig create karo. 30 min ka kaam.</div>
+      </div>
+    </div>
+    <div class="check-row" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div>
+        <div class="check-text">📚 Ek backlog subject ka syllabus dekh</div>
+        <div class="check-sub">Sirf dekh — padh nahi. PDF download karo. Bas itna.</div>
+      </div>
+    </div>
+    <div class="check-row" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div>
+        <div class="check-text">💪 Gym aaj bhi ja — chahe mood na ho</div>
+        <div class="check-sub">Yahi teri ek existing discipline hai. Mat todo.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="today-section">
+    <div class="today-label" style="color:var(--blue)">📅 Aaj ka time plan</div>
+    <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px;">
+      <div class="time-block">
+        <div class="time-label">6–8 AM</div>
+        <div class="time-dot" style="background:var(--blue)"></div>
+        <div class="time-activity">Fiverr setup / online kaam</div>
+      </div>
+      <div class="time-block">
+        <div class="time-label">8:30 AM</div>
+        <div class="time-dot" style="background:var(--yellow)"></div>
+        <div class="time-activity">Breakfast — heavy khao</div>
+        <div class="time-note">4 eggs + roti + doodh</div>
+      </div>
+      <div class="time-block">
+        <div class="time-label">9–11 AM</div>
+        <div class="time-dot" style="background:var(--blue)"></div>
+        <div class="time-activity">Backlog syllabus dekho</div>
+        <div class="time-note">Sirf ek subject, sirf padhna nahi — samajhna hai</div>
+      </div>
+      <div class="time-block">
+        <div class="time-label">11–1 PM</div>
+        <div class="time-dot" style="background:var(--purple)"></div>
+        <div class="time-activity">Notice India — 1 reel script likho</div>
+        <div class="time-note">Koi bhi local/political topic. Hindi mein.</div>
+      </div>
+      <div class="time-block">
+        <div class="time-label">1–2 PM</div>
+        <div class="time-dot" style="background:var(--yellow)"></div>
+        <div class="time-activity">Lunch + rest</div>
+      </div>
+      <div class="time-block">
+        <div class="time-label">2–4 PM</div>
+        <div class="time-dot" style="background:var(--green)"></div>
+        <div class="time-activity">Internshala — 5 apply karo</div>
+        <div class="time-note">Content creation / social media / automation intern</div>
+      </div>
+      <div class="time-block">
+        <div class="time-label">4:30 PM</div>
+        <div class="time-dot" style="background:var(--yellow)"></div>
+        <div class="time-activity">Pre-gym khana</div>
+        <div class="time-note">Banana + almonds + coffee</div>
+      </div>
+      <div class="time-block">
+        <div class="time-label">5–6 PM</div>
+        <div class="time-dot" style="background:var(--yellow)"></div>
+        <div class="time-activity">GYM 💪</div>
+      </div>
+      <div class="time-block">
+        <div class="time-label">7–9 PM</div>
+        <div class="time-dot" style="background:var(--blue)"></div>
+        <div class="time-activity">Study block 2 / certifications</div>
+        <div class="time-note">UiPath Academy free course — shuru karo aaj</div>
+      </div>
+      <div class="time-block">
+        <div class="time-label">10:30 PM</div>
+        <div class="time-dot" style="background:#444"></div>
+        <div class="time-activity">Phone neeche — so jao 😴</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="today-section">
+    <div class="today-label" style="color:var(--green)">✅ Daily must-dos (every day)</div>
+    <div class="check-row" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div>
+        <div class="check-text">5 internship/job apply kiye</div>
+        <div class="check-sub">Internshala + LinkedIn daily</div>
+      </div>
+    </div>
+    <div class="check-row" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div>
+        <div class="check-text">Backlog study — minimum 1 ghanta</div>
+      </div>
+    </div>
+    <div class="check-row" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div>
+        <div class="check-text">Gym gaya (Mon–Sat)</div>
+      </div>
+    </div>
+    <div class="check-row" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div>
+        <div class="check-text">3000 kcal khaya</div>
+        <div class="check-sub">Eggs + dal + paneer/chicken + doodh</div>
+      </div>
+    </div>
+    <div class="check-row" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div>
+        <div class="check-text">Skincare — AM + PM routine</div>
+      </div>
+    </div>
+    <div class="check-row" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <div>
+        <div class="check-text">10:30 PM pe phone neeche</div>
+      </div>
+    </div>
+    <div style="margin-top:14px;">
+      <button onclick="markStreakDay()" style="width:100%; background:var(--accent); color:white; font-weight:800; font-size:14px; border:none; border-radius:10px; padding:14px; cursor:pointer; font-family:'Inter',sans-serif;">
+        ✅ AAJ KA DIN COMPLETE
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- WEEKS PAGE -->
+<div class="page" id="page-weeks">
+
+  <!-- WEEK 1 -->
+  <div class="week-card open" onclick="toggleWeek(this)">
+    <div class="week-header">
+      <div class="week-num" style="background:var(--accent)">W1</div>
+      <div class="week-title">Pehla Kadam — Setup Week</div>
+      <div class="week-dates">Jun 16–22</div>
+      <div class="week-arrow">▼</div>
+    </div>
+    <div class="week-body">
+      <div class="task">
+        <div class="task-icon">💰</div>
+        <div class="task-content">
+          <div class="task-title">Fiverr account + pehla gig live</div>
+          <div class="task-desc">Gig: "I will write AI prompts for your business" — ₹500 se shuru karo. Fast delivery, 5-star ke liye kuch free bhi karo pehle.</div>
+          <span class="tag tag-now">AJ KAR</span> <span class="tag tag-money">INCOME</span>
+        </div>
+      </div>
+      <div class="task">
+        <div class="task-icon">📋</div>
+        <div class="task-content">
+          <div class="task-title">Saare backlogs list karo — paper pe</div>
+          <div class="task-desc">Subject name, syllabus kitna bada, exam date — ek jagah sab likho. Dar tabhi jaata hai jab sab clear ho jaata hai.</div>
+          <span class="tag tag-study">ACADEMIC</span>
+        </div>
+      </div>
+      <div class="task">
+        <div class="task-icon">🌐</div>
+        <div class="task-content">
+          <div class="task-title">UiPath Academy account bana — free hai</div>
+          <div class="task-desc">academy.uipath.com → "RPA Developer Foundation" course shuru karo. Mobile pe bhi chalta hai partially.</div>
+          <span class="tag tag-money">CAREER</span>
+        </div>
+      </div>
+      <div class="task">
+        <div class="task-icon">📱</div>
+        <div class="task-content">
+          <div class="task-title">Notice India Instagram — pehla reel post</div>
+          <div class="task-desc">Koi bhi local issue — 30–60 sec Hindi reel. Perfect mat banana pehle — bas post karo.</div>
+          <span class="tag tag-notice">NOTICE</span>
+        </div>
+      </div>
+      <div class="win-box">
+        <div class="win-icon">🏁</div>
+        <div class="win-text"><strong>Week 1 Win = Setup complete</strong>Fiverr live ✅ Backlogs mapped ✅ UiPath started ✅ 1 reel posted ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 2-3 -->
+  <div class="week-card" onclick="toggleWeek(this)">
+    <div class="week-header">
+      <div class="week-num" style="background:var(--blue)">W2–3</div>
+      <div class="week-title">Pehli Kamaai — First ₹500</div>
+      <div class="week-dates">Jun 23 – Jul 6</div>
+      <div class="week-arrow">▼</div>
+    </div>
+    <div class="week-body">
+      <div class="task">
+        <div class="task-icon">💬</div>
+        <div class="task-content">
+          <div class="task-title">Fiverr — pehla order lo, chahe free bhi ho</div>
+          <div class="task-desc">Pehle 1–2 gig free ya ₹200 mein do — 5-star review chahiye. Iske baad rate badhao. Yahi Fiverr algorithm kaam karti hai.</div>
+          <span class="tag tag-money">₹500 TARGET</span>
+        </div>
+      </div>
+      <div class="task">
+        <div class="task-icon">📚</div>
+        <div class="task-content">
+          <div class="task-title">Ek backlog subject — poora ek baar padho</div>
+          <div class="task-desc">Sabse easy subject se shuru karo. YouTube + notes. Daily 1–1.5 ghanta. Ek subject complete karo is 2 weeks mein.</div>
+          <span class="tag tag-study">ACADEMIC</span>
+        </div>
+      </div>
+      <div class="task">
+        <div class="task-icon">📱</div>
+        <div class="task-content">
+          <div class="task-title">Internshala — daily 5 apply</div>
+          <div class="task-desc">Filter: Remote, Content / Social Media / Python / Automation. Stipend ₹3K+ wale prefer karo.</div>
+          <span class="tag tag-money">INTERNSHIP</span>
+        </div>
+      </div>
+      <div class="task">
+        <div class="task-icon">📹</div>
+        <div class="task-content">
+          <div class="task-title">Notice India — 6 reels (3/week)</div>
+          <div class="task-desc">Har reel mein donation link bio mein. "India Dekhega, India Janega" — apna angle banao.</div>
+          <span class="tag tag-notice">NOTICE</span>
+        </div>
+      </div>
+      <div class="win-box">
+        <div class="win-icon">💰</div>
+        <div class="win-text"><strong>Week 2–3 Win = Pehla paisa</strong>Pehli ₹500–₹2000 Fiverr ya internship se. Yeh moment sab badal deta hai.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MONTH 2 -->
+  <div class="week-card" onclick="toggleWeek(this)">
+    <div class="week-header">
+      <div class="week-num" style="background:var(--green)">M2</div>
+      <div class="week-title">Build Karo — ₹5–8K/month</div>
+      <div class="week-dates">July 2026</div>
+      <div class="week-arrow">▼</div>
+    </div>
+    <div class="week-body">
+      <div class="task">
+        <div class="task-icon">🎓</div>
+        <div class="task-content">
+          <div class="task-title">UiPath Foundation Certificate complete</div>
+          <div class="task-desc">Free certificate milega. Isko LinkedIn pe dalo. Ab tum "UiPath Certified Developer" ho — ₹10–15K internship ke liye eligible.</div>
+          <span class="tag tag-money">CERT</span>
+        </div>
+      </div>
+      <div class="task">
+        <div class="task-icon">💻</div>
+        <div class="task-content">
+          <div class="task-title">Trading bot GitHub pe upload karo — properly</div>
+          <div class="task-desc">README likho (English mein): Problem, Solution, Tech used, Results. Yeh tera main portfolio piece hai jobs ke liye.</div>
+          <span class="tag tag-money">PORTFOLIO</span>
+        </div>
+      </div>
+      <div class="task">
+        <div class="task-icon">📚</div>
+        <div class="task-content">
+          <div class="task-title">2–3 backlog subjects clear — exam dene ke liye apply</div>
+          <div class="task-desc">Back exam form fill karo — dar mat. Ek ek karke clear karo. December tak saaf slate chahiye placements ke liye.</div>
+          <span class="tag tag-study">BACKLOGS</span>
+        </div>
+      </div>
+      <div class="win-box">
+        <div class="win-icon">🏁</div>
+        <div class="win-text"><strong>Month 2 Win</strong>₹5–8K income ✅ UiPath cert ✅ GitHub portfolio live ✅ 2+ backlogs cleared ✅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MONTH 3 -->
+  <div class="week-card" onclick="toggleWeek(this)">
+    <div class="week-header">
+      <div class="week-num" style="background:var(--yellow)">M3</div>
+      <div class="week-title">Laptop Month — ₹8–15K</div>
+      <div class="week-dates">August 2026</div>
+      <div class="week-arrow">▼</div>
+    </div>
+    <div class="week-body">
+      <div class="task">
+        <div class="task-icon">💻</div>
+        <div class="task-content">
+          <div class="task-title">LAPTOP BUY KARO ya EMI shuru karo</div>
+          <div class="task-desc">Acer Aspire 7 / Lenovo IdeaPad Gaming — ₹35–42K range. Agar ₹20K+ save ho gaye, EMI le lo baaki ke liye. Ab bade projects ban sakte hain.</div>
+          <span class="tag tag-now">🎯 MAIN GOAL</span>
+        </div>
+      </div>
+      <div class="task">
+        <div class="task-icon">🤝</div>
+        <div class="task-content">
+          <div class="task-title">Paid internship land karo</div>
+          <div class="task-desc">UiPath cert + GitHub portfolio + 2 months consistent applying — August tak ek internship aani chahiye. ₹8–15K stipend target.</div>
+          <span class="tag tag-money">INTERNSHIP</span>
+        </div>
+      </div>
+      <div class="task">
+        <div class="task-icon">📚</div>
+        <div class="task-content">
+          <div class="task-title">Saare backlogs clear ho jayein August tak</div>
+          <div class="task-desc">September mein placement season start hota hai — clean record chahiye. Ek bhi pending mat rehne do.</div>
+          <span class="tag tag-study">DEADLINE</span>
+        </div>
+      </div>
+      <div class="win-box">
+        <div class="win-icon">💻</div>
+        <div class="win-text"><strong>Month 3 Win = LAPTOP IN HAND</strong>Yeh woh moment hai jo sab kuch badal deta hai. Ab tu real developer ban sakta hai.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MONTH 4-6 -->
+  <div class="week-card" onclick="toggleWeek(this)">
+    <div class="week-header">
+      <div class="week-num" style="background:var(--purple)">M4–6</div>
+      <div class="week-title">Accelerate — ₹25K/month</div>
+      <div class="week-dates">Sept – Dec 2026</div>
+      <div class="week-arrow">▼</div>
+    </div>
+    <div class="week-body">
+      <div class="task">
+        <div class="task-icon">🚀</div>
+        <div class="task-content">
+          <div class="task-title">Laptop se bade projects banao</div>
+          <div class="task-desc">Notice India ka proper website, automation tools, Python dashboards. Ab mobile limitation khatam.</div>
+          <span class="tag tag-money">SCALE</span>
+        </div>
+      </div>
+      <div class="task">
+        <div class="task-icon">📊</div>
+        <div class="task-content">
+          <div class="task-title">DSA seriously shuru — LeetCode daily</div>
+          <div class="task-desc">Placements Oct–Dec hoti hain GLA mein. Coding rounds ke liye ready rehna. 1 problem daily minimum.</div>
+          <span class="tag tag-study">PLACEMENT</span>
+        </div>
+      </div>
+      <div class="task">
+        <div class="task-icon">💰</div>
+        <div class="task-content">
+          <div class="task-title">Multiple streams: intern + freelance + Notice India</div>
+          <div class="task-desc">Teen streams ek saath = ₹25K+ possible. Internship ₹10–15K + freelance ₹5–8K + content ₹2–3K.</div>
+          <span class="tag tag-money">₹25K TARGET</span>
+        </div>
+      </div>
+      <div class="task">
+        <div class="task-icon">🏋️</div>
+        <div class="task-content">
+          <div class="task-title">Body goal — 62kg achieved</div>
+          <div class="task-desc">6 months consistent gym + 3000 kcal daily = 8–10kg gain possible. December mein alag hi dikhega tu.</div>
+          <span class="tag tag-gym">FITNESS</span>
+        </div>
+      </div>
+      <div class="win-box">
+        <div class="win-icon">🏆</div>
+        <div class="win-text"><strong>December 2026 Himanshu</strong>Laptop ✅ No backlogs ✅ 62kg ✅ ₹25K/month ✅ Placement ready ✅ Notice India growing ✅</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- INCOME PAGE -->
+<div class="page" id="page-income">
+
+  <div class="alert">
+    <strong>⚠️ Teri reality: Zero income abhi</strong>
+    Coding practically nahi aati. Freelancing zero se start. Iska matlab hai generic "Python freelancing karo" advice kaam nahi karega. Yeh plan teri actual skills pe based hai.
+  </div>
+
+  <div class="section-title">Start karne ke liye — aaj se</div>
+
+  <div class="income-card">
+    <div class="income-top">
+      <div class="income-name">🔷 AI Prompt Writing</div>
+      <div class="income-amount">₹500–3K/gig</div>
+    </div>
+    <div class="income-steps">
+      <div class="income-step"><div class="step-num">1.</div><div>Fiverr.com pe account bana (free)</div></div>
+      <div class="income-step"><div class="step-num">2.</div><div>Gig title: "I will write professional AI prompts for ChatGPT, Midjourney, Claude"</div></div>
+      <div class="income-step"><div class="step-num">3.</div><div>Pehle 2 orders free ya ₹200 mein do — 5 star review lo</div></div>
+      <div class="income-step"><div class="step-num">4.</div><div>Rate badhao: ₹500 → ₹1000 → ₹2000</div></div>
+    </div>
+  </div>
+
+  <div class="income-card">
+    <div class="income-top">
+      <div class="income-name">📱 Content Intern (Remote)</div>
+      <div class="income-amount">₹3–8K/month</div>
+    </div>
+    <div class="income-steps">
+      <div class="income-step"><div class="step-num">1.</div><div>Internshala → "Social Media" / "Content Creation" filter karo</div></div>
+      <div class="income-step"><div class="step-num">2.</div><div>Remote + stipend ₹3K+ wale choose karo</div></div>
+      <div class="income-step"><div class="step-num">3.</div><div>Daily 5 applications — consistency hi game hai</div></div>
+      <div class="income-step"><div class="step-num">4.</div><div>Notice India ka kaam dikhao as portfolio — real experience hai yeh</div></div>
+    </div>
+  </div>
+
+  <div class="income-card">
+    <div class="income-top">
+      <div class="income-name">📰 Notice India Monetisation</div>
+      <div class="income-amount">₹2–5K/month</div>
+    </div>
+    <div class="income-steps">
+      <div class="income-step"><div class="step-num">1.</div><div>Bio mein UPI link dalo (buymeacoffee.com ya direct UPI)</div></div>
+      <div class="income-step"><div class="step-num">2.</div><div>3 reels/week — consistent rahna sabse important</div></div>
+      <div class="income-step"><div class="step-num">3.</div><div>5K followers ke baad local businesses se ₹1–3K/post sponsored content</div></div>
+    </div>
+  </div>
+
+  <div class="income-card" style="border-color:rgba(167,139,250,0.3)">
+    <div class="income-top">
+      <div class="income-name">🎓 UiPath Automation Intern</div>
+      <div class="income-amount">₹10–15K/month</div>
+    </div>
+    <div class="income-steps">
+      <div class="income-step"><div class="step-num">1.</div><div>UiPath Academy — free certification (1–2 months)</div></div>
+      <div class="income-step"><div class="step-num">2.</div><div>Iske baad "UiPath Developer Intern" ke liye apply karo</div></div>
+      <div class="income-step"><div class="step-num">3.</div><div>Yeh teri biggest income stream ban sakti hai — coding knowledge nahi chahiye initially</div></div>
+    </div>
+  </div>
+
+  <div class="section-title">Monthly income projection</div>
+  <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px;">
+    <div class="prog-item">
+      <div class="prog-top"><div class="prog-name">June</div><div class="prog-val">₹0 → ₹2K</div></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:8%; background:var(--accent)"></div></div>
+    </div>
+    <div class="prog-item">
+      <div class="prog-top"><div class="prog-name">July</div><div class="prog-val">₹2K → ₹5K</div></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:20%; background:var(--accent)"></div></div>
+    </div>
+    <div class="prog-item">
+      <div class="prog-top"><div class="prog-name">August</div><div class="prog-val">₹5K → ₹12K</div></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:48%; background:var(--blue)"></div></div>
+    </div>
+    <div class="prog-item">
+      <div class="prog-top"><div class="prog-name">September</div><div class="prog-val">₹12K → ₹18K</div></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:72%; background:var(--green)"></div></div>
+    </div>
+    <div class="prog-item">
+      <div class="prog-top"><div class="prog-name">October–Dec</div><div class="prog-val">₹18K → ₹25K+</div></div>
+      <div class="prog-bar"><div class="prog-fill" style="width:100%; background:var(--green)"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- LAPTOP PAGE -->
+<div class="page" id="page-laptop">
+  <div class="laptop-card">
+    <div class="laptop-top">
+      <div class="laptop-title">💻 Laptop Fund</div>
+      <div class="laptop-pct" id="l-pct">0%</div>
+    </div>
+    <div class="laptop-sub" id="l-sub">Target: ₹35,000 — Save ₹3–5K/month from income</div>
+    <div class="laptop-bar"><div class="laptop-fill" id="l-fill" style="width:0%"></div></div>
+    <div class="laptop-milestones">
+      <span>₹0</span><span>₹10K</span><span>₹20K</span><span>₹35K ✅</span>
+    </div>
+    <div class="laptop-input-row">
+      <input class="l-input" id="l-input" type="number" placeholder="Abhi kitna save hai? (₹)" />
+      <button class="l-btn" onclick="updateLaptop()">SAVE</button>
+    </div>
+    <div class="laptop-msg" id="l-msg"></div>
+  </div>
+
+  <div class="section-title" style="margin-top:20px">Best options ₹35–45K range</div>
+
+  <div class="truth-card">
+    <div class="truth-q">🥇 Acer Aspire 7 — AMD Ryzen 5 (~₹38K)</div>
+    <div class="truth-a">Dev work ke liye best. Decent GPU (GTX 1650), 8GB RAM, 512GB SSD. Python, VS Code, Jupyter sab smooth chalega. <strong>Recommended #1.</strong></div>
+  </div>
+  <div class="truth-card">
+    <div class="truth-q">🥈 Lenovo IdeaPad Gaming 3 (~₹40K)</div>
+    <div class="truth-a">Ryzen 5, good build, reliable brand. Thoda costly but long-term better hai.</div>
+  </div>
+  <div class="truth-card">
+    <div class="truth-q">🥉 HP Victus 15 (~₹42K)</div>
+    <div class="truth-a">Good display, solid performance. HP ka after-sale service GLA area mein better hai.</div>
+  </div>
+  <div class="truth-card" style="border-color:rgba(251,191,36,0.3)">
+    <div class="truth-q">💡 EMI strategy agar poore paise na hoon</div>
+    <div class="truth-a"><strong>Amazon/Flipkart No-Cost EMI:</strong> ₹20K down + ₹3–4K/month EMI for 6 months. August tak ₹15–20K save karke laptop le sakte ho bina poore paise ke. Credit card nahi chahiye — Bajaj Finserv EMI card bana sakte ho free mein.</div>
+  </div>
+</div>
+
+<!-- GYM PAGE -->
+<div class="page" id="page-gym">
+  <div style="background:var(--card); border:1px solid rgba(251,191,36,0.3); border-radius:12px; padding:14px 16px; margin-bottom:16px;">
+    <div style="font-size:13px; color:var(--yellow); font-weight:700; margin-bottom:4px;">💪 Current: ~52–55kg → Target: 62–65kg by Dec</div>
+    <div style="font-size:12px; color:var(--muted)">+8–10kg lean bulk in 6 months. Possible with consistent gym + 3000 kcal diet.</div>
+  </div>
+
+  <div class="section-title">Weekly gym split</div>
+  <div class="gym-grid">
+    <div class="gym-day"><div class="gym-day-name">MON</div><div class="gym-focus" style="color:var(--blue)">CHEST + TRICEPS</div></div>
+    <div class="gym-day"><div class="gym-day-name">TUE</div><div class="gym-focus" style="color:var(--green)">BACK + BICEPS</div></div>
+    <div class="gym-day"><div class="gym-day-name">WED</div><div class="gym-focus" style="color:var(--yellow)">LEGS + CORE</div></div>
+    <div class="gym-day"><div class="gym-day-name">THU</div><div class="gym-focus" style="color:var(--purple)">SHOULDERS + ARMS</div></div>
+    <div class="gym-day"><div class="gym-day-name">FRI</div><div class="gym-focus" style="color:var(--accent)">FULL BODY</div></div>
+    <div class="gym-day"><div class="gym-day-name">SAT</div><div class="gym-focus" style="color:var(--green)">WEAK POINTS</div></div>
+    <div class="gym-day rest"><div class="gym-day-name">SUN</div><div class="gym-focus">REST</div></div>
+  </div>
+
+  <div class="section-title" style="margin-top:20px">Diet — 3000 kcal/day (no supplements)</div>
+  <div style="background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px;">
+    <div class="time-block">
+      <div class="time-label">Morning</div>
+      <div class="time-dot" style="background:var(--yellow)"></div>
+      <div class="time-activity">4 eggs + 2 roti + 1 glass doodh + banana</div>
+    </div>
+    <div class="time-block">
+      <div class="time-label">Lunch</div>
+      <div class="time-dot" style="background:var(--green)"></div>
+      <div class="time-activity">Rice + dal + chicken 150g ya paneer 100g</div>
+    </div>
+    <div class="time-block">
+      <div class="time-label">Pre-gym</div>
+      <div class="time-dot" style="background:var(--accent)"></div>
+      <div class="time-activity">Banana + 10 almonds + black coffee</div>
+    </div>
+    <div class="time-block">
+      <div class="time-label">Post-gym</div>
+      <div class="time-dot" style="background:var(--blue)"></div>
+      <div class="time-activity">50g soya chunks + dahi + 2 eggs</div>
+    </div>
+    <div class="time-block">
+      <div class="time-label">Dinner</div>
+      <div class="time-dot" style="background:var(--purple)"></div>
+      <div class="time-activity">2 roti + sabzi + 1 glass doodh</div>
+    </div>
+  </div>
+
+  <div class="truth-card" style="margin-top:12px; border-color:rgba(74,222,128,0.2)">
+    <div class="truth-q">✅ Gym toh ja raha hai — yeh bada hai</div>
+    <div class="truth-a">Jab sab kuch theek nahi chal raha tab bhi gym regular hai — yeh teri <strong>ek existing discipline</strong> hai. Iske upar build karna hai. Baaki habits bhi aisi hi banani hain.</div>
+  </div>
+</div>
+
+<!-- MINDSET PAGE -->
+<div class="page" id="page-truth">
+
+  <div class="truth-card" style="border-color:rgba(255,107,53,0.3)">
+    <div class="truth-q">😶 "Poora din waste ho raha hai" — kyun?</div>
+    <div class="truth-a">Kyunki <strong>koi chota win nahi mil raha</strong>. Brain tabhi kaam karta hai jab result dikhta hai. Pehla step hai ek chota win banana — Fiverr ka pehla ₹500, ya ek subject clear karna. Iske baad automatically motivation aati hai.</div>
+  </div>
+
+  <div class="truth-card">
+    <div class="truth-q">😰 Backlogs se dar — normal hai</div>
+    <div class="truth-a">Dar tabhi jaata hai jab sab kuch ek paper pe list ho jaaye. Abhi woh list nahi bani — isliye dar zyada lag raha hai. <strong>Aaj raat ek kaam karo: saare pending subjects ka naam ek jagah likho.</strong> Bas itna. Kal se ek ek karo.</div>
+  </div>
+
+  <div class="truth-card">
+    <div class="truth-q">💻 "Coding practically nahi aati" — honest tha tu</div>
+    <div class="truth-a">Iska matlab hai freelancing coding se nahi shuru karni. <strong>AI prompting, content, UiPath automation</strong> — yeh sab bina deep coding ke possible hain. Trading bot banana toh kiya tha — woh Python tha. Woh experience kaam aayega, lekin pehle income wahan se aayegi jahan barrier low ho.</div>
+  </div>
+
+  <div class="truth-card" style="border-color:rgba(74,222,128,0.2)">
+    <div class="truth-q">✅ Teri actual strengths — jo log ignore karte hain</div>
+    <div class="truth-a"><strong>1.</strong> Gym regular ja raha hai — discipline exist karti hai tujh mein.<br><strong>2.</strong> Trading bot banaya mobile pe — curiosity aur execution dono hain.<br><strong>3.</strong> Notice India already sochi — vision hai.<br><strong>4.</strong> Honest hai apne baare mein — yeh rare hai.<br><br>Yeh sab kaafi hai shuru karne ke liye.</div>
+  </div>
+
+  <div class="truth-card">
+    <div class="truth-q">⚡ The one rule that changes everything</div>
+    <div class="truth-a"><strong>No zero days.</strong><br><br>Chahe 20 minute ka koi ek kaam — Fiverr profile open karna, ek subject ka ek chapter padhna, 1 Internshala application. Bas ek kaam. Streak mat todo. Motivation baad mein aati hai — action pehle aata hai.</div>
+  </div>
+
+</div>
+
+<script>
+  function switchTab(name) {
+    document.querySelectorAll('.tab').forEach((t, i) => {
+      t.classList.remove('active');
+    });
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleWeek(card) {
+    card.classList.toggle('open');
+  }
+
+  function toggleCheck(row) {
+    row.classList.toggle('done');
+  }
+
+  // Streak
+  let streak = parseInt(localStorage.getItem('h_streak') || '0');
+  let lastDay = localStorage.getItem('h_lastday') || '';
+  document.getElementById('streak-count').textContent = streak;
+
+  function markStreakDay() {
+    const today = new Date().toDateString();
+    if (lastDay !== today) {
+      streak++;
+      lastDay = today;
+      try {
+        localStorage.setItem('h_streak', streak);
+        localStorage.setItem('h_lastday', today);
+      } catch(e) {}
+      document.getElementById('streak-count').textContent = streak;
+      alert('🔥 Day ' + streak + ' complete! Keep going!');
+    } else {
+      alert('✅ Aaj already mark kar diya! Kal phir aana.');
+    }
+  }
+
+  // Laptop tracker
+  const GOAL = 35000;
+  let saved = parseInt(localStorage.getItem('h_laptop') || '0');
+  renderLaptop(saved);
+
+  function updateLaptop() {
+    const v = parseInt(document.getElementById('l-input').value);
+    if (isNaN(v) || v < 0) return;
+    saved = v;
+    try { localStorage.setItem('h_laptop', saved); } catch(e) {}
+    renderLaptop(saved);
+    document.getElementById('l-input').value = '';
+  }
+
+  function renderLaptop(amt) {
+    const pct = Math.min(Math.round((amt / GOAL) * 100), 100);
+    document.getElementById('l-fill').style.width = pct + '%';
+    document.getElementById('l-pct').textContent = pct + '%';
+    const rem = GOAL - amt;
+    if (rem <= 0) {
+      document.getElementById('l-sub').textContent = '🎉 LAPTOP FUND COMPLETE! Ja khareed le!';
+      document.getElementById('l-msg').style.color = '#4ade80';
+      document.getElementById('l-msg').textContent = 'Mission accomplished 💻';
+    } else {
+      document.getElementById('l-sub').textContent = '₹' + amt.toLocaleString('en-IN') + ' saved / ₹35,000 target';
+      document.getElementById('l-msg').style.color = '#fbbf24';
+      document.getElementById('l-msg').textContent = '₹' + rem.toLocaleString('en-IN') + ' aur chahiye 💪';
+    }
+  }
+</script>
+</body>
+</html>
