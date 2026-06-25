@@ -1,0 +1,27 @@
+import java.util.Scanner;
+class Main{
+    public static void main(String[] args){
+        Scanner key = new Scanner(System.in);
+        System.out.println("Enter your Name ");
+        String name = key.nextLine();
+        System.out.println("Enter Your Marks");
+        System.out.print("Maths---");
+        int math = key.nextInt();
+        System.out.print("English---");
+        int eng = key.nextInt();
+        System.out.print("Physics---");
+        int phy = key.nextInt();
+        System.out.print("Chemistry---");
+        int chem = key.nextInt();
+        System.out.print("Computer---");
+        int comp = key.nextInt();
+        int sum = math + eng + chem + comp + phy;
+        System.out.print("Out of 500 ");
+        System.out.print(" YOU ");
+        System.out.println(" GOT --- " + sum);
+        double per = (sum / 500.0 ) * 100;
+        System.out.println("Total Percentage --- " + per);
+
+
+    }
+}
